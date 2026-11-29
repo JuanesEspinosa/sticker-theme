@@ -15,6 +15,7 @@ DIST="$ROOT/dist"
 
 "$ROOT/.venv/bin/python" -I "$ROOT/build.py"
 python3 -I "$ROOT/tools/check.py"
+"$ROOT/.venv/bin/python" -I "$ROOT/tools/check_palette.py"
 
 mkdir -p "$DIST"
 for theme in "${THEMES[@]}"; do

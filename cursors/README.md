@@ -47,6 +47,7 @@ Requirements: Python 3, `xcursorgen` (package `x11-apps`) and `cairosvg` in a lo
 python3 -m venv .venv && .venv/bin/pip install cairosvg
 .venv/bin/python -I build.py   # build/Sticker-cursors/, build/Sticker-cursors-black/ + build/png/<theme>/
 python3 -I tools/check.py      # validates every Xcursor file and alias of both variants
+.venv/bin/python -I tools/check_palette.py   # fill/outline/shadow/detail colors match the spec
 ./install.sh [white|black] [--size N]   # build, check, install both into ~/.icons and apply one
 ./install.sh --revert          # back to Breeze
 ./package.sh                   # dist/Sticker-cursors-<version>.tar.xz + Sticker-cursors-black-<version>.tar.xz
