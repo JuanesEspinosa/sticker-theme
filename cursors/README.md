@@ -28,7 +28,7 @@ Requirements: Python 3, `xcursorgen` (package `x11-apps`) and `cairosvg` in a lo
 ```sh
 python3 -m venv .venv && .venv/bin/pip install cairosvg
 .venv/bin/python -I build.py   # build/Sticker-cursors/ + build/png/
-python3 -I tools/check.py      # validates every Xcursor file and alias
+python3 -I tools/check.py      # validates every Xcursor file and alias against the catalog
 ./install.sh                   # build, check, install into ~/.icons and apply (--revert: back to Breeze)
 ./package.sh                   # dist/Sticker-cursors-<version>.tar.xz
 tools/preview.sh               # regenerate docs/preview.png (needs Chrome)
