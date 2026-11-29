@@ -12,6 +12,7 @@ icons/preview.png
 
 # Registros locales del flujo de trabajo
 specs/
+.praxis/
 
 # Python
 __pycache__/
