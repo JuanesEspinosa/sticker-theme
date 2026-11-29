@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Iconos sticker</title>
+<style>
+body{margin:0;font:14px system-ui,sans-serif;display:grid;grid-template-columns:1fr 1fr}
+section{padding:24px}.light{background:#eef1f5;color:#222}.dark{background:#1e1e2e;color:#cdd6f4}
+.row{display:flex;align-items:end;gap:18px;margin:14px 0}.row span{width:110px}
+img{display:block}
+</style>
+<body>
+<section class="light" id="l"></section><section class="dark" id="d"></section>
+<script src="icons.js"></script>
+<script>
+
+for(const id of ['l','d']){const s=document.getElementById(id);
+ for(const n of icons){const r=document.createElement('div');r.className='row';
+  r.innerHTML=`<span>${n}</span>`+[128,64,48,32,22].map(z=>`<img src="svg/${n}.svg" width="${z}" height="${z}" alt="${n} ${z}px">`).join('');
+  s.appendChild(r);}}
+</script>

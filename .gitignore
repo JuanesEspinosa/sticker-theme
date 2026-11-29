@@ -1,0 +1,14 @@
+# Entorno local
+.venv/
+
+# Generado por build.sh / package.sh / xcursorgen
+svg/
+dist/
+icons/icons.js
+cursors/build/
+
+# Captura vieja de trabajo (las del README estan en icons/docs/)
+icons/preview.png
+
+# Registros locales del flujo de trabajo
+specs/
