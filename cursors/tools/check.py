@@ -2,7 +2,7 @@
 todos los tamanos, hotspots dentro de la imagen, pixeles visibles y frames > 1 en los animados; cada
 alias apuntando a su cursor; nada sobrante; index.theme presente. Sale con codigo 1 si algo falla.
 
-Uso: python3 -I cursors/tools/check.py [ruta/al/tema]
+Uso: python3 -I cursors/tools/check.py [ruta/al/tema]   (sin ruta: todas las variantes de build/)
 Formato Xcursor: cabecera "Xcur" + tabla de contenido (TOC) + chunks de imagen.
 """
 import struct
@@ -11,11 +11,12 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from catalog import CATALOG  # noqa: E402
+from catalog import CATALOG, THEMES  # noqa: E402
 
 IMAGE_TYPE = 0xFFFD0002
 EXPECTED_SIZES = {24, 32, 48, 64, 96}
 ANIMATED = {cur.name for cur in CATALOG if isinstance(cur.draw(), list)}
+BUILD = Path(__file__).resolve().parents[1] / "build"
 
 
 def read_images(path: Path) -> list[dict]:
@@ -77,11 +78,11 @@ def check_against_catalog(files: list[Path], links: list[Path]) -> list[str]:
     return errors
 
 
-def main() -> int:
-    theme = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / "build/Sticker-cursors")
+def check_theme(theme: Path) -> int:
+    """Valida un tema; imprime cada error y devuelve cuantos hubo."""
     cursors = theme / "cursors"
     if not cursors.is_dir():
-        print(f"No existe {cursors}; corre build.py primero")
+        print(f"FAIL no existe {cursors}; corre build.py primero")
         return 1
     files = sorted(p for p in cursors.iterdir() if not p.is_symlink())
     links = sorted(p for p in cursors.iterdir() if p.is_symlink())
@@ -92,7 +93,13 @@ def main() -> int:
         errors.append("falta index.theme")
     for e in errors:
         print("FAIL", e)
-    print(f"{len(files)} cursores, {len(links)} alias, {len(errors)} errores")
+    print(f"{theme.name}: {len(files)} cursores, {len(links)} alias, {len(errors)} errores")
+    return len(errors)
+
+
+def main() -> int:
+    themes = [Path(sys.argv[1])] if len(sys.argv) > 1 else [BUILD / t.name for t in THEMES]
+    errors = sum(check_theme(theme) for theme in themes)
     return 1 if errors else 0
 
 
