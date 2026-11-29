@@ -1,9 +1,27 @@
-"""Catalogo del tema: cada cursor con su nombre X11 principal, hotspot (en unidades del lienzo de
-32), el dibujo y los alias (nombres CSS, X11 clasicos y hashes que usan Qt/GTK/Firefox)."""
+"""Catalogo del tema: las variantes (THEMES) y cada cursor con su nombre X11 principal, hotspot (en
+unidades del lienzo de 32), el dibujo y los alias (nombres CSS, X11 clasicos y hashes que usan
+Qt/GTK/Firefox)."""
 from dataclasses import dataclass
 from typing import Callable
 
 import shapes as s
+from style import BLACK_PALETTE, WHITE_PALETTE, Palette
+
+
+@dataclass(frozen=True)
+class Theme:
+    name: str  # directorio del tema (nombre que usan Plasma y libXcursor)
+    title: str  # Name= de index.theme
+    comment: str
+    palette: Palette
+
+
+THEMES: tuple[Theme, ...] = (
+    Theme("Sticker-cursors", "Sticker Cursors",
+          "Sticker-style cursors: white fill, thick black outline, solid shadow", WHITE_PALETTE),
+    Theme("Sticker-cursors-black", "Sticker Cursors Black",
+          "Sticker-style cursors: black fill, thick white outline, solid shadow", BLACK_PALETTE),
+)
 
 
 @dataclass(frozen=True)

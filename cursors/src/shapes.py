@@ -1,6 +1,10 @@
 """Dibujos de cada forma de cursor (lienzo 32x32). Cada funcion devuelve un Drawing o, si es
-animada, una lista de Drawing (frames)."""
-from style import GREEN, INK, RED, SKY, WHITE, YELLOW, Drawing, Part, combine, rotated
+animada, una lista de Drawing (frames).
+
+Colores: FILL y DETAIL (relleno y trazos sobre el relleno) los resuelve la paleta de cada variante.
+Los glifos dentro de una insignia de color o sobre el lapiz usan INK/WHITE fijos: su contraste es con
+ese color, que no cambia entre variantes."""
+from style import DETAIL, GREEN, INK, OUTLINE, RED, SKY, WHITE, YELLOW, Drawing, Part, combine, rotated
 
 SPINNER_FRAMES = 12
 
@@ -9,7 +13,7 @@ def circle(cx: float, cy: float, r: float) -> str:
     return f"M{cx - r} {cy} a{r} {r} 0 1 0 {2 * r} 0 a{r} {r} 0 1 0 {-2 * r} 0 Z"
 
 
-def line(d: str, color: str = INK, width: float = 1.6) -> str:
+def line(d: str, color: str, width: float = 1.6) -> str:
     return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round"/>'
 
 
@@ -77,7 +81,7 @@ def spinner(cx: float, cy: float, r: float, frame: int) -> Drawing:
         f'stroke="{SKY}" stroke-width="{r * 0.42}" stroke-linecap="round" '
         f'transform="rotate({angle} {cx} {cy})"/>'
     )
-    hub = f'<circle cx="{cx}" cy="{cy}" r="{r * 0.18}" fill="{INK}"/>'
+    hub = f'<circle cx="{cx}" cy="{cy}" r="{r * 0.18}" fill="{DETAIL}"/>'
     return Drawing(parts=(Part(circle(cx, cy, r)),), details=(arc, hub))
 
 
@@ -122,7 +126,7 @@ def not_allowed() -> Drawing:
         f'<circle cx="16" cy="16" r="8" fill="none" stroke="{RED}" stroke-width="4.4"/>'
         f'<path d="M10.5 21.5 L21.5 10.5" stroke="{RED}" stroke-width="4.4"/>'
     )
-    inner = f'<circle cx="16" cy="16" r="5.6" fill="none" stroke="{INK}" stroke-width="1"/>'
+    inner = f'<circle cx="16" cy="16" r="5.6" fill="none" stroke="{DETAIL}" stroke-width="1"/>'
     return Drawing(parts=(Part(circle(16, 16, 12)),), details=(ring, inner))
 
 
@@ -164,7 +168,7 @@ HAND_D = (
 
 
 def pointer() -> Drawing:
-    knuckles = line("M18 13.8 L18 17.2 M21.5 14.2 L21.5 17.6", INK, 1.4)
+    knuckles = line("M18 13.8 L18 17.2 M21.5 14.2 L21.5 17.6", DETAIL, 1.4)
     return Drawing(parts=(Part(HAND_D),), details=(knuckles,))
 
 
@@ -185,14 +189,14 @@ def split(degrees: float) -> Drawing:
 def magnifier(sign: str) -> Drawing:
     glyph = "M9.5 13 L16.5 13" + (" M13 9.5 L13 16.5" if sign == "+" else "")
     return Drawing(
-        parts=(Part("M19 19 L27 27", kind="stroke", width=3.6, fill=INK), Part(circle(13, 13, 8.5))),
-        details=(line(glyph, INK, 2.0),),
+        parts=(Part("M19 19 L27 27", kind="stroke", width=3.6, fill=OUTLINE), Part(circle(13, 13, 8.5))),
+        details=(line(glyph, DETAIL, 2.0),),
     )
 
 
 def pencil() -> Drawing:
     body = Part("M6 21 L22 5 Q24 3 26 5 L27 6 Q29 8 27 10 L11 26 Z", YELLOW)
     tip = Part("M4 28 L6 21 L11 26 Z", "#F2D3A2")
-    lead = '<path d="M4 28 L4.9 24.9 L7.1 27.1 Z" fill="#1a1a1a"/>'
+    lead = f'<path d="M4 28 L4.9 24.9 L7.1 27.1 Z" fill="{INK}"/>'
     band = line("M19.6 7.4 L24.6 12.4", INK, 1.6)
     return Drawing(parts=(body, tip), details=(lead, band))
