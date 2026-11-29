@@ -35,9 +35,12 @@ Apps that do not read Plasma's settings use the libXcursor `default` theme. If y
 ```ini
 [Icon Theme]
 Inherits=Sticker-cursors-black
+Hidden=true
 ```
 
-`install.sh` (below) does all of this for you.
+`Hidden=true` keeps it out of Plasma's cursor list. `install.sh` (below) does all of this for you.
+Picking a cursor in System Settings does not update this file, so switch variants with
+`./install.sh white` or `./install.sh black` to keep every app in sync.
 
 ## Build from source
 

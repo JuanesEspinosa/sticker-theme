@@ -66,7 +66,8 @@ write_default_index() {
     return 0
   fi
   mkdir -p "$(dirname "$DEFAULT_INDEX")"
-  printf '%s\n[Icon Theme]\nInherits=%s\n' "$MARKER" "$1" > "$DEFAULT_INDEX"
+  # Hidden=true: el KCM de cursores de Plasma no lo lista como un tema "default"; libXcursor lo ignora.
+  printf '%s\n[Icon Theme]\nInherits=%s\nHidden=true\n' "$MARKER" "$1" > "$DEFAULT_INDEX"
 }
 
 apply_theme() {
