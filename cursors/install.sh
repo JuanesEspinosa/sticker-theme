@@ -71,6 +71,9 @@ write_default_index() {
 
 apply_theme() {
   local theme="$1" size="$2"
+  # plasma-apply-cursortheme (Plasma 6.3) no guarda --size: lo usa solo al recargar los cursores, y
+  # Xcursor.size (xrdb) lo toma de cursorSize en kcminputrc. Por eso se escribe antes.
+  kwriteconfig6 --file kcminputrc --group Mouse --key cursorSize "$size"
   # Con el tema ya activo, plasma-apply-cursortheme no hace nada (ni cambia el tamano): se pasa
   # antes por el de respaldo.
   if [[ "$(kreadconfig6 --file kcminputrc --group Mouse --key cursorTheme 2>/dev/null)" == "$theme" ]]; then
