@@ -7,12 +7,19 @@ A sticker-style look for KDE Plasma: thick black outlines, flat colors and a sol
 | Part | Status | Folder |
 |---|---|---|
 | Icon theme | 1.0.0: 205 icons + 702 aliases | [`icons/`](icons/README.md) |
-| Cursor theme | in progress | `cursors/` |
+| Cursor theme | 1.0.0: 32 cursors + 98 aliases, 5 sizes | [`cursors/`](cursors/README.md) |
+
+![Sticker cursors](cursors/docs/preview.png)
 
 ## Download
 
-Grab `Sticker-<version>.tar.xz` from the [Releases](../../releases) page and extract it into
-`~/.local/share/icons`, then pick **Sticker** in System Settings → Colors & Themes → Icons.
+From the [Releases](https://github.com/JuanesEspinosa/sticker-theme/releases) page:
+
+- **Icons:** extract `Sticker-<version>.tar.xz` into `~/.local/share/icons`, then pick **Sticker** in
+  System Settings → Colors & Themes → Icons.
+- **Cursors:** extract `Sticker-cursors-<version>.tar.xz` into `~/.icons`, then pick **Sticker Cursors**
+  in System Settings → Colors & Themes → Cursors.
+
 Build instructions for each part are in its own README.
 
 ## License

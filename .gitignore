@@ -12,3 +12,6 @@ icons/preview.png
 
 # Registros locales del flujo de trabajo
 specs/
+
+# Python
+__pycache__/
